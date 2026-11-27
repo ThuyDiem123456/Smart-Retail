@@ -1,0 +1,495 @@
+[
+  {
+    "id": "6ccf49e62a84e990",
+    "type": "tab",
+    "label": "W6 Thuy - Set Max & Reset",
+    "disabled": false,
+    "info": "Flow test Tuần 6 của Thúy: gửi SET MAX 5/3, gửi payload sai ABC, RESET và theo dõi JSON state, ACK, Error.\nĐường truyền MQTT: broker.hivemq.com:1883. Các command dùng retain=false.\nKhông dùng flow này để thay thế Node-RED Automation của Tiền."
+  },
+  {
+    "id": "ec06263e6ecebde1",
+    "type": "mqtt-broker",
+    "name": "HiveMQ Public - Group12",
+    "broker": "broker.hivemq.com",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {}
+  },
+  {
+    "id": "4883532ca5c6a11e",
+    "type": "comment",
+    "z": "6ccf49e62a84e990",
+    "name": "THÚY W6 - 1. GỬI SET MAX (5, 3, ABC)",
+    "x": 230,
+    "y": 60,
+    "wires": [
+      []
+    ],
+    "info": ""
+  },
+  {
+    "id": "e0845f3e2239e558",
+    "type": "inject",
+    "z": "6ccf49e62a84e990",
+    "name": "SET MAX = 5 (NORMAL nếu CUR=4)",
+    "x": 150,
+    "y": 150,
+    "wires": [
+      [
+        "be8f743cca5a2c44"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "5",
+    "payloadType": "str"
+  },
+  {
+    "id": "9ba483219329ac25",
+    "type": "inject",
+    "z": "6ccf49e62a84e990",
+    "name": "SET MAX = 3 (ALERT nếu CUR=4)",
+    "x": 150,
+    "y": 210,
+    "wires": [
+      [
+        "be8f743cca5a2c44"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "3",
+    "payloadType": "str"
+  },
+  {
+    "id": "1a27a978dff66df0",
+    "type": "inject",
+    "z": "6ccf49e62a84e990",
+    "name": "SET MAX SAI = ABC",
+    "x": 150,
+    "y": 270,
+    "wires": [
+      [
+        "be8f743cca5a2c44"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "ABC",
+    "payloadType": "str"
+  },
+  {
+    "id": "be8f743cca5a2c44",
+    "type": "mqtt out",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT OUT - group12/control/max",
+    "x": 480,
+    "y": 210,
+    "wires": [
+      []
+    ],
+    "topic": "group12/control/max",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ec06263e6ecebde1"
+  },
+  {
+    "id": "8a867324a8bba8fd",
+    "type": "comment",
+    "z": "6ccf49e62a84e990",
+    "name": "THÚY W6 - 2. RESET COUNTER",
+    "x": 225,
+    "y": 360,
+    "wires": [
+      []
+    ],
+    "info": ""
+  },
+  {
+    "id": "50c272419412836c",
+    "type": "inject",
+    "z": "6ccf49e62a84e990",
+    "name": "RESET (đưa IN/OUT/CUR về 0)",
+    "x": 160,
+    "y": 420,
+    "wires": [
+      [
+        "b174c8e8b01f001a"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "RESET",
+    "payloadType": "str"
+  },
+  {
+    "id": "b174c8e8b01f001a",
+    "type": "mqtt out",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT OUT - group12/control/reset",
+    "x": 490,
+    "y": 420,
+    "wires": [
+      []
+    ],
+    "topic": "group12/control/reset",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ec06263e6ecebde1"
+  },
+  {
+    "id": "78bb0e0ac695f14f",
+    "type": "comment",
+    "z": "6ccf49e62a84e990",
+    "name": "THÚY W6 - 3. PHẢN HỒI & TRẠNG THÁI",
+    "x": 910,
+    "y": 60,
+    "wires": [
+      []
+    ],
+    "info": ""
+  },
+  {
+    "id": "efbdf3fa3d89035e",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - state JSON",
+    "x": 820,
+    "y": 150,
+    "wires": [
+      [
+        "062dfae92bc876f6"
+      ]
+    ],
+    "topic": "group12/middleware/state",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "062dfae92bc876f6",
+    "type": "json",
+    "z": "6ccf49e62a84e990",
+    "name": "Parse JSON state",
+    "x": 1090,
+    "y": 150,
+    "wires": [
+      [
+        "7737510b7a9ba7bd"
+      ]
+    ],
+    "property": "payload",
+    "action": "obj",
+    "pretty": false
+  },
+  {
+    "id": "7737510b7a9ba7bd",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - IN / OUT / CURRENT / MAX / OUTPUT",
+    "x": 1340,
+    "y": 150,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "222b7174761acc5a",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - SET MAX ACK",
+    "x": 850,
+    "y": 230,
+    "wires": [
+      [
+        "d0d9ef5702192a48"
+      ]
+    ],
+    "topic": "group12/control/max/ack",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "d0d9ef5702192a48",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - MAX_OK / MAX_INVALID",
+    "x": 1290,
+    "y": 230,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "40813569f2d716f2",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - RESET ACK",
+    "x": 850,
+    "y": 310,
+    "wires": [
+      [
+        "88730da379124794"
+      ]
+    ],
+    "topic": "group12/control/reset/ack",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "88730da379124794",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - RESET_OK",
+    "x": 1290,
+    "y": 310,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "568ca515933de95a",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - middleware error",
+    "x": 850,
+    "y": 390,
+    "wires": [
+      [
+        "6c77fb6604efb38c"
+      ]
+    ],
+    "topic": "group12/middleware/error",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "6c77fb6604efb38c",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - Error payload",
+    "x": 1290,
+    "y": 390,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "44e3683453864c15",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - Max đã áp dụng",
+    "x": 850,
+    "y": 470,
+    "wires": [
+      [
+        "9eeead2a4076601b"
+      ]
+    ],
+    "topic": "group12/occupancy/max",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "9eeead2a4076601b",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - Max mới",
+    "x": 1290,
+    "y": 470,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "81ebc3f2ee1e2ca8",
+    "type": "mqtt in",
+    "z": "6ccf49e62a84e990",
+    "name": "MQTT IN - trạng thái output",
+    "x": 850,
+    "y": 550,
+    "wires": [
+      [
+        "7085cb652c47fd24"
+      ]
+    ],
+    "topic": "group12/output/status",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "ec06263e6ecebde1",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0
+  },
+  {
+    "id": "7085cb652c47fd24",
+    "type": "debug",
+    "z": "6ccf49e62a84e990",
+    "name": "DEBUG - NORMAL / ALERT",
+    "x": 1290,
+    "y": 550,
+    "wires": [
+      []
+    ],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto"
+  },
+  {
+    "id": "03388403f00aba80",
+    "type": "comment",
+    "z": "6ccf49e62a84e990",
+    "name": "Cách test: start VS Code/Wokwi, Deploy, bấm Inject 5/3/ABC/RESET và xem Debug + Serial. Không retain lệnh.",
+    "x": 330,
+    "y": 570,
+    "wires": [
+      []
+    ],
+    "info": ""
+  }
+]

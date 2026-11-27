@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "author": "Group 12",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 120,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "Sensor A",
+      "top": -90,
+      "left": -210,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "Sensor B",
+      "top": -90,
+      "left": 150,
+      "attrs": {
+        "distance": "100"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": 125,
+      "left": 220,
+      "attrs": {
+        "color": "green",
+        "label": "NORMAL"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resGreen",
+      "top": 185,
+      "left": 220,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": 125,
+      "left": 300,
+      "attrs": {
+        "color": "red",
+        "label": "ALERT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "resRed",
+      "top": 185,
+      "left": 300,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "top": 125,
+      "left": 390,
+      "attrs": {
+        "volume": "0.5"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": 330,
+      "left": 120,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "#9E9E9E",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "#607D8B",
+      []
+    ],
+    [
+      "Sensor A:VCC",
+      "esp:5V",
+      "#F44336",
+      []
+    ],
+    [
+      "Sensor A:GND",
+      "esp:GND.1",
+      "#000000",
+      []
+    ],
+    [
+      "Sensor A:TRIG",
+      "esp:5",
+      "#4CAF50",
+      []
+    ],
+    [
+      "Sensor A:ECHO",
+      "esp:18",
+      "#2196F3",
+      []
+    ],
+    [
+      "Sensor B:VCC",
+      "esp:5V",
+      "#F44336",
+      []
+    ],
+    [
+      "Sensor B:GND",
+      "esp:GND.2",
+      "#000000",
+      []
+    ],
+    [
+      "Sensor B:TRIG",
+      "esp:17",
+      "#00BCD4",
+      []
+    ],
+    [
+      "Sensor B:ECHO",
+      "esp:16",
+      "#E91E63",
+      []
+    ],
+    [
+      "esp:25",
+      "ledGreen:A",
+      "#4CAF50",
+      []
+    ],
+    [
+      "ledGreen:C",
+      "resGreen:1",
+      "#4CAF50",
+      []
+    ],
+    [
+      "resGreen:2",
+      "esp:GND.1",
+      "#000000",
+      []
+    ],
+    [
+      "esp:26",
+      "ledRed:A",
+      "#F44336",
+      []
+    ],
+    [
+      "ledRed:C",
+      "resRed:1",
+      "#F44336",
+      []
+    ],
+    [
+      "resRed:2",
+      "esp:GND.1",
+      "#000000",
+      []
+    ],
+    [
+      "buzzer:2",
+      "esp:27",
+      "#FF9800",
+      []
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.1",
+      "#000000",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:5V",
+      "#F44336",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.1",
+      "#000000",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:21",
+      "#2196F3",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:22",
+      "#9C27B0",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
