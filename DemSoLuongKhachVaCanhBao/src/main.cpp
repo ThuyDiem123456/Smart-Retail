@@ -36,51 +36,61 @@ const unsigned long TIMEOUT = 8000;
 const char* WIFI_SSID = "Wokwi-GUEST";
 const char* WIFI_PASSWORD = "";
 #else
-const char* WIFI_SSID = "Mai Linh";
-const char* WIFI_PASSWORD = "9876123456";
+#if __has_include("wifi_config.h")
+#include "wifi_config.h"
+#else
+const char* WIFI_SSID = "";
+const char* WIFI_PASSWORD = "";
+#endif
+#endif
+
+#ifdef WOKWI_SIMULATOR
+#define MQTT_TOPIC_PREFIX "group12/wokwi"
+#else
+#define MQTT_TOPIC_PREFIX "group12"
 #endif
 
 const char* MQTT_BROKER = "broker.hivemq.com";
 const int MQTT_PORT = 1883;
 
 // MQTT Topics 
-const char* TOPIC_CURRENT = "group12/occupancy/current";
-const char* TOPIC_IN = "group12/occupancy/in";
-const char* TOPIC_OUT = "group12/occupancy/out";
-const char* TOPIC_STATUS = "group12/status";
-const char* TOPIC_RESET = "group12/control/reset";
+const char* TOPIC_CURRENT = MQTT_TOPIC_PREFIX "/occupancy/current";
+const char* TOPIC_IN = MQTT_TOPIC_PREFIX "/occupancy/in";
+const char* TOPIC_OUT = MQTT_TOPIC_PREFIX "/occupancy/out";
+const char* TOPIC_STATUS = MQTT_TOPIC_PREFIX "/status";
+const char* TOPIC_RESET = MQTT_TOPIC_PREFIX "/control/reset";
 
 //  MQTT OUTPUT INTEGRATION
 
 //  Publish trạng thái Output: NORMAL / ALERT
-const char* TOPIC_OUTPUT_STATUS = "group12/output/status";
+const char* TOPIC_OUTPUT_STATUS = MQTT_TOPIC_PREFIX "/output/status";
 
 //  Publish giới hạn số người tối đa
-const char* TOPIC_MAX_CAPACITY = "group12/occupancy/max";
+const char* TOPIC_MAX_CAPACITY = MQTT_TOPIC_PREFIX "/occupancy/max";
 
 //  Publish ACK sau khi xử lý RESET thành công
-const char* TOPIC_RESET_ACK = "group12/control/reset/ack";
+const char* TOPIC_RESET_ACK = MQTT_TOPIC_PREFIX "/control/reset/ack";
 
 // ==================== THUY - WEEK 6 ====================
 // Dashboard gui gioi han moi xuong ESP32
-const char* TOPIC_SET_MAX = "group12/control/max";
+const char* TOPIC_SET_MAX = MQTT_TOPIC_PREFIX "/control/max";
 // ESP32 gui phan hoi xac nhan
-const char* TOPIC_SET_MAX_ACK = "group12/control/max/ack";
+const char* TOPIC_SET_MAX_ACK = MQTT_TOPIC_PREFIX "/control/max/ack";
 // =======================================================
 
 // ==================== THUY - WEEK 5 ====================
 // Snapshot JSON để Middleware/Node-RED nhận một gói trạng thái đầy đủ
-const char* TOPIC_MIDDLEWARE_STATE = "group12/middleware/state";
+const char* TOPIC_MIDDLEWARE_STATE = MQTT_TOPIC_PREFIX "/middleware/state";
 
 // Báo lỗi payload / publish để Middleware dễ debug
-const char* TOPIC_MIDDLEWARE_ERROR = "group12/middleware/error";
+const char* TOPIC_MIDDLEWARE_ERROR = MQTT_TOPIC_PREFIX "/middleware/error";
 
 // Giới hạn payload command để tránh dữ liệu bất thường
 const unsigned int MAX_COMMAND_LENGTH = 32;
 // =======================================================
 
 // NETWORK RETRY
-const unsigned long WIFI_RETRY_INTERVAL = 5000;
+const unsigned long WIFI_RETRY_INTERVAL = 20000;
 const unsigned long MQTT_RETRY_INTERVAL = 5000;
 
 WiFiClient espClient;
@@ -438,6 +448,10 @@ void processCommand(const NetworkCommand& command) {
 
 // WIFI
 void startWiFi() {
+  if (WIFI_SSID[0] == '\0') {
+    Serial.println("[WiFi] Configure include/wifi_config.h to enable MQTT");
+    return;
+  }
   if (WiFi.status() == WL_CONNECTED) {
     return;
   }
@@ -446,10 +460,19 @@ void startWiFi() {
   Serial.println(WIFI_SSID);
 
   WiFi.mode(WIFI_STA);
+  WiFi.onEvent([](WiFiEvent_t, WiFiEventInfo_t info) {
+    Serial.printf("[WiFi] Disconnected, reason=%u\n",
+                  static_cast<unsigned>(info.wifi_sta_disconnected.reason));
+  }, ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
+  WiFi.setAutoReconnect(true);
+  lastWiFiRetry = millis();
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
 }
 
 void tryWiFiReconnect() {
+  if (WIFI_SSID[0] == '\0') {
+    return;
+  }
   if (WiFi.status() == WL_CONNECTED) {
     return;
   }
@@ -461,8 +484,7 @@ void tryWiFiReconnect() {
   lastWiFiRetry = millis();
 
   Serial.println("[WiFi] Reconnecting...");
-  WiFi.disconnect();
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
+  WiFi.reconnect();
 }
 
 // MQTT RECONNECT
@@ -485,7 +507,7 @@ void tryMQTTReconnect() {
   uint64_t chipId = ESP.getEfuseMac();
 
   String clientId =
-    "group12-smartretail-" +
+    MQTT_TOPIC_PREFIX "-smartretail-" +
     String((uint32_t)(chipId & 0xFFFFFFFF), HEX);
 
   Serial.print("[MQTT] Connecting to ");
@@ -553,6 +575,7 @@ void maintainNetwork() {
       Serial.print("[WiFi] Connected, IP: ");
       Serial.println(WiFi.localIP());
       wifiPrinted = true;
+      lastWiFiRetry = millis();
     }
 
     tryMQTTReconnect();

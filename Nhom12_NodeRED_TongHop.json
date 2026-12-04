@@ -1,0 +1,1825 @@
+[
+    {
+        "id": "cd23b36186c54999",
+        "type": "tab",
+        "label": "Nhóm 12 - Smart Retail",
+        "disabled": false,
+        "info": "Dashboard ESP32 và các flow kiểm thử Tuần 5, Tuần 6.",
+        "env": []
+    },
+    {
+        "id": "8cb15057d5431094",
+        "type": "mqtt-broker",
+        "name": "HiveMQ_Nhom12",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "0cbefe1f5639552a",
+        "type": "ui-group",
+        "name": "Thông số cửa hàng",
+        "page": "9e0528d4f2afdcf9",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "a03ec8e2937c5e0b",
+        "type": "ui-group",
+        "name": "Điều khiển hệ thống",
+        "page": "9e0528d4f2afdcf9",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "0388af20684c2836",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "f1e1f8ada2ba9a3a",
+        "type": "ui-group",
+        "name": "Nhật ký hoạt động",
+        "page": "9e0528d4f2afdcf9",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "tab": ""
+    },
+    {
+        "id": "9e0528d4f2afdcf9",
+        "type": "ui-page",
+        "name": "Smart Retail",
+        "ui": "0388af20684c2836",
+        "path": "/smart-retail",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "smartretail_theme_fixed_01",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "smartretail_theme_fixed_01",
+        "type": "ui-theme",
+        "name": "Smart Retail",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "77d79a438156b3fa",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.33.0"
+        }
+    },
+    {
+        "id": "ec06263e6ecebde1",
+        "type": "mqtt-broker",
+        "name": "HiveMQ Public - Group12",
+        "broker": "broker.hivemq.com",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {}
+    },
+    {
+        "id": "535f1f5077bda0a8",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhận dữ liệu ESP32",
+        "topic": "group12/middleware/state",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 270,
+        "y": 100,
+        "wires": [
+            [
+                "01ec6e1202e33c6e",
+                "3fde57cf8c272265"
+            ]
+        ]
+    },
+    {
+        "id": "01ec6e1202e33c6e",
+        "type": "json",
+        "z": "cd23b36186c54999",
+        "name": "Chuyển dữ liệu JSON",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 600,
+        "y": 100,
+        "wires": [
+            [
+                "ca6586a46f1ab41d",
+                "f7eb1b2afd1b7279",
+                "b79fa6ed92fbbb9b"
+            ]
+        ]
+    },
+    {
+        "id": "ca6586a46f1ab41d",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Kiểm tra dữ liệu ESP32",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 950,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "3fde57cf8c272265",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Kiểm tra MQTT gốc",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 230,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "61e8962cc1abd310",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "Test gửi MQTT",
+        "topic": "group12/middleware/state",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8cb15057d5431094",
+        "x": 420,
+        "y": 420,
+        "wires": [],
+        "d": true
+    },
+    {
+        "id": "aa84de4202440dc0",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "Gửi JSON thử",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "group12/middleware/state",
+        "payload": "{\"in\":1,\"out\":0,\"current\":1,\"max\":3,\"output\":\"NORMAL\",\"device\":\"online\"}",
+        "payloadType": "str",
+        "x": 190,
+        "y": 420,
+        "wires": [
+            [
+                "61e8962cc1abd310"
+            ]
+        ]
+    },
+    {
+        "id": "f7eb1b2afd1b7279",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Tách IN OUT CURRENT MAX",
+        "func": "const data = msg.payload;\n\nif (!data || typeof data !== \"object\") {\n    node.warn(\"Dữ liệu không hợp lệ\");\n    return null;\n}\n\nmsg.payload = data;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 300,
+        "wires": [
+            [
+                "83d2334234b29ed9",
+                "71871cd79f16c8b5",
+                "41a1f54677e91513",
+                "2e10d431417ce772",
+                "2c64ba0daf3767a5"
+            ]
+        ]
+    },
+    {
+        "id": "83d2334234b29ed9",
+        "type": "change",
+        "z": "cd23b36186c54999",
+        "name": "Lấy IN",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.in",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 930,
+        "y": 200,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2e10d431417ce772",
+        "type": "change",
+        "z": "cd23b36186c54999",
+        "name": "Lấy CURRENT",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.current",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "71871cd79f16c8b5",
+        "type": "change",
+        "z": "cd23b36186c54999",
+        "name": "Lấy OUT",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.out",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "41a1f54677e91513",
+        "type": "change",
+        "z": "cd23b36186c54999",
+        "name": "Lấy MAX",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload.max",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 940,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2c64ba0daf3767a5",
+        "type": "ui-template",
+        "z": "cd23b36186c54999",
+        "group": "0cbefe1f5639552a",
+        "page": "",
+        "ui": "",
+        "name": "Thẻ thống kê Smart Retail",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n  <div class=\"retail-grid\">\n    <div class=\"retail-card retail-in\">\n      <div class=\"retail-label\">↗ LƯỢT VÀO (IN)</div>\n      <div class=\"retail-value\">{{ state.in ?? '—' }}</div>\n    </div>\n\n    <div class=\"retail-card retail-out\">\n      <div class=\"retail-label\">↘ LƯỢT RA (OUT)</div>\n      <div class=\"retail-value\">{{ state.out ?? '—' }}</div>\n    </div>\n\n    <div class=\"retail-card retail-current\">\n      <div class=\"retail-label\">👥 ĐANG CÓ (CURRENT)</div>\n      <div class=\"retail-value\">{{ state.current ?? '—' }}</div>\n    </div>\n\n    <div class=\"retail-card retail-max\">\n      <div class=\"retail-label\">🛡 GIỚI HẠN (MAX)</div>\n      <div class=\"retail-value\">{{ state.max ?? '—' }}</div>\n    </div>\n  </div>\n\n  <div\n    class=\"retail-status\"\n    :class=\"{\n      'status-offline': !isOnline,\n      'status-alert': isOnline && isOverCapacity\n    }\"\n  >\n    <template v-if=\"!isOnline\">\n      ⚠ KHÔNG CÓ DỮ LIỆU TRỰC TIẾP – ESP32 OFFLINE\n    </template>\n\n    <template v-else-if=\"isOverCapacity\">\n      ⚠ OVER CAPACITY – VƯỢT GIỚI HẠN\n    </template>\n\n    <template v-else>\n      ✓ NORMAL – SỐ NGƯỜI TRONG GIỚI HẠN\n    </template>\n  </div>\n\n  <div v-if=\"!isOnline\" class=\"retail-note\">\n    Các số liệu bên trên là dữ liệu nhận được lần cuối,\n    không phản ánh số người hiện tại.\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      state: {\n        in: null,\n        out: null,\n        current: null,\n        max: null\n      },\n      deviceStatus: \"offline\"\n    };\n  },\n\n  computed: {\n    isOnline() {\n      return this.deviceStatus === \"online\";\n    },\n\n    isOverCapacity() {\n      return Number(this.state.current) >\n             Number(this.state.max);\n    }\n  },\n\n  watch: {\n    msg: {\n      handler(newMsg) {\n        if (!newMsg) return;\n\n        if (newMsg.topic === \"group12/status\") {\n          this.deviceStatus =\n            String(newMsg.payload).trim().toLowerCase();\n          return;\n        }\n\n        const data = newMsg.payload;\n\n        if (\n          data &&\n          typeof data === \"object\" &&\n          data.in != null &&\n          data.out != null &&\n          data.current != null &&\n          data.max != null\n        ) {\n          this.state = {\n            in: data.in,\n            out: data.out,\n            current: data.current,\n            max: data.max\n          };\n        }\n      },\n      immediate: true\n    }\n  }\n};\n</script>\n\n<style>\n.retail-grid {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 12px;\n  padding: 8px 0;\n}\n\n.retail-card {\n  border-radius: 14px;\n  padding: 18px;\n  border: 1px solid rgba(0,0,0,0.05);\n}\n\n.retail-label {\n  font-size: 12px;\n  font-weight: 700;\n}\n\n.retail-value {\n  font-size: 38px;\n  font-weight: 800;\n  margin-top: 10px;\n}\n\n.retail-in {\n  background: #E9F9EF;\n  color: #15803D;\n}\n\n.retail-out {\n  background: #FFF0F0;\n  color: #B91C1C;\n}\n\n.retail-current {\n  background: #EAF2FF;\n  color: #1D4ED8;\n}\n\n.retail-max {\n  background: #EEF0F5;\n  color: #142D4E;\n}\n\n.retail-status {\n  padding: 15px;\n  border-radius: 12px;\n  background: #DCFCE7;\n  color: #166534;\n  font-weight: 700;\n  text-align: center;\n  margin-top: 12px;\n}\n\n.status-alert {\n  background: #FEE2E2;\n  color: #B91C1C;\n}\n\n.status-offline {\n  background: #FEF3C7;\n  color: #92400E;\n}\n\n.retail-note {\n  margin-top: 10px;\n  padding: 10px;\n  color: #92400E;\n  font-size: 12px;\n  text-align: center;\n}\n\n@media (max-width: 420px) {\n  .retail-grid {\n    grid-template-columns: 1fr;\n  }\n}\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 910,
+        "y": 520,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "89a5c4ce3efbd488",
+        "type": "ui-number-input",
+        "z": "cd23b36186c54999",
+        "group": "a03ec8e2937c5e0b",
+        "name": "Nhập giới hạn MAX",
+        "label": "Giới hạn số người mới",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "topic": "",
+        "topicType": "msg",
+        "min": "1",
+        "max": "99",
+        "step": 1,
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 1190,
+        "y": 140,
+        "wires": [
+            [
+                "a9e190f674c15d56"
+            ]
+        ]
+    },
+    {
+        "id": "2d4be4adab4ef4c4",
+        "type": "ui-button",
+        "z": "cd23b36186c54999",
+        "group": "a03ec8e2937c5e0b",
+        "name": "Nút SET MAX",
+        "label": "ÁP DỤNG GIỚI HẠN",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1200,
+        "y": 240,
+        "wires": [
+            [
+                "6f0a60b8b0296010"
+            ]
+        ]
+    },
+    {
+        "id": "6f0a60b8b0296010",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Kiểm tra và gửi MAX",
+        "func": "const max = Number(flow.get(\"newMax\"));\n\nif (!Number.isInteger(max) || max < 1 || max > 99) {\n    node.warn(\"MAX không hợp lệ: \" + max);\n    return null;\n}\n\nmsg.payload = String(max);\nnode.warn(\"Đang gửi SET MAX = \" + max);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 240,
+        "wires": [
+            [
+                "477e37837f10710e"
+            ]
+        ]
+    },
+    {
+        "id": "a9e190f674c15d56",
+        "type": "change",
+        "z": "cd23b36186c54999",
+        "name": "Lưu MAX nhập",
+        "rules": [
+            {
+                "t": "set",
+                "p": "newMax",
+                "pt": "flow",
+                "to": "payload",
+                "tot": "msg"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1440,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "477e37837f10710e",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "Gửi SET MAX đến ESP32",
+        "topic": "group12/control/max",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8cb15057d5431094",
+        "x": 1670,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "0566a27507ae326a",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhận ACK SET MAX",
+        "topic": "group12/control/max/ack",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1210,
+        "y": 320,
+        "wires": [
+            [
+                "f4bb566030a4fda4",
+                "b79fa6ed92fbbb9b"
+            ]
+        ]
+    },
+    {
+        "id": "f4bb566030a4fda4",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Xử lý ACK SET MAX",
+        "func": "const ack = String(msg.payload).trim();\n\nif (ack === \"MAX_OK\") {\n    msg.payload = \"✅ Cập nhật giới hạn thành công!\";\n} else if (ack.startsWith(\"MAX_INVALID\")) {\n    msg.payload = \"❌ Giới hạn không hợp lệ! Chỉ nhập từ 1 đến 99.\";\n} else {\n    msg.payload = \"⚠ Phản hồi: \" + ack;\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1480,
+        "y": 320,
+        "wires": [
+            [
+                "75a12a2858049fdc"
+            ]
+        ]
+    },
+    {
+        "id": "75a12a2858049fdc",
+        "type": "ui-notification",
+        "z": "cd23b36186c54999",
+        "ui": "0388af20684c2836",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "4",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo SET MAX",
+        "x": 1740,
+        "y": 320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "a3b3154dd7703989",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "Gửi RESET đến ESP32",
+        "topic": "group12/control/reset",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8cb15057d5431094",
+        "x": 1570,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "4ee3bbeedb0e3a55",
+        "type": "ui-template",
+        "z": "cd23b36186c54999",
+        "group": "a03ec8e2937c5e0b",
+        "page": "",
+        "ui": "",
+        "name": "Xác nhận RESET",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n  <div class=\"reset-area\">\n    <button v-if=\"!showResetForm\" ref=\"openButton\" type=\"button\" class=\"reset-btn\" @click=\"openResetForm\">\n      ↻ RESET BỘ ĐẾM\n    </button>\n    <form v-else class=\"reset-form\" aria-label=\"Xác nhận reset bộ đếm\"\n          @submit.prevent=\"confirmReset\" @keydown.esc.prevent=\"closeResetForm\">\n      <h3>Reset bộ đếm?</h3>\n      <p>Lượt vào, lượt ra và số người hiện tại sẽ về 0. Chỉ xác nhận sau khi đã kiểm tra số người thực tế.</p>\n      <div class=\"reset-actions\">\n        <button ref=\"cancelButton\" type=\"button\" class=\"reset-cancel\" @click=\"closeResetForm\">Hủy</button>\n        <button type=\"submit\" class=\"reset-submit\">Xác nhận reset</button>\n      </div>\n    </form>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return { showResetForm: false };\n  },\n  methods: {\n    openResetForm() {\n      this.showResetForm = true;\n      this.$nextTick(() => this.$refs.cancelButton?.focus());\n    },\n    closeResetForm() {\n      this.showResetForm = false;\n      this.$nextTick(() => this.$refs.openButton?.focus());\n    },\n    confirmReset() {\n      if (!this.showResetForm) return;\n      this.closeResetForm();\n      this.send({ payload: \"RESET\" });\n    }\n  }\n};\n</script>\n\n<style>\n.reset-area {\n  width: 100%;\n  padding: 8px 4px;\n  box-sizing: border-box;\n}\n.reset-area button {\n  min-height: 44px;\n  padding: 8px 16px;\n  border-radius: 10px;\n  font: inherit;\n  font-weight: 700;\n  cursor: pointer;\n}\n.reset-area button:focus-visible {\n  outline: 2px solid currentColor;\n  outline-offset: 2px;\n}\n.reset-area .reset-btn {\n  width: 100%;\n  background: #fff1f2;\n  color: #9f1239;\n  border: 1px solid #fecdd3;\n}\n.reset-area .reset-btn:hover {\n  background: #ffe4e6;\n}\n.reset-area .reset-form {\n  padding: 14px;\n  border: 1px solid #fecdd3;\n  border-radius: 12px;\n  background: #fff1f2;\n  color: #4c0519;\n}\n.reset-area .reset-form h3 {\n  margin: 0 0 6px;\n  font-size: 1rem;\n}\n.reset-area .reset-form p {\n  margin: 0 0 12px;\n  font-size: 0.875rem;\n}\n.reset-area .reset-actions {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: flex-end;\n  gap: 8px;\n}\n.reset-area .reset-cancel {\n  background: #fff;\n  color: #4c0519;\n  border: 1px solid #fecdd3;\n}\n.reset-area .reset-submit {\n  background: #be123c;\n  color: #fff;\n  border: 1px solid #be123c;\n}\n.reset-area .reset-submit:hover {\n  background: #9f1239;\n}\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1210,
+        "y": 400,
+        "wires": [
+            [
+                "a3b3154dd7703989"
+            ]
+        ]
+    },
+    {
+        "id": "4b2aa64b6918a2b3",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhận ACK RESET",
+        "topic": "group12/control/reset/ack",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1150,
+        "y": 460,
+        "wires": [
+            [
+                "2e09202e465bd700",
+                "b79fa6ed92fbbb9b"
+            ]
+        ]
+    },
+    {
+        "id": "2e09202e465bd700",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Xử lý ACK RESET",
+        "func": "const ack = String(msg.payload).trim();\n\nif (ack === \"RESET_OK\") {\n    msg.payload = \"✅ RESET bộ đếm thành công!\";\n} else if (ack.startsWith(\"RESET_INVALID\")) {\n    msg.payload = \"❌ Lệnh RESET không hợp lệ!\";\n} else {\n    msg.payload = \"⚠ Phản hồi RESET: \" + ack;\n}\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1430,
+        "y": 480,
+        "wires": [
+            [
+                "102c84efebb3129a"
+            ]
+        ]
+    },
+    {
+        "id": "102c84efebb3129a",
+        "type": "ui-notification",
+        "z": "cd23b36186c54999",
+        "ui": "0388af20684c2836",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "4",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Close",
+        "allowConfirm": false,
+        "confirmText": "Confirm",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo RESET",
+        "x": 1670,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9bfd5644fa4be439",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhận trạng thái ESP32",
+        "topic": "group12/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1120,
+        "y": 560,
+        "wires": [
+            [
+                "b9e4ec2fbbd4dd9f",
+                "2c64ba0daf3767a5",
+                "b79fa6ed92fbbb9b"
+            ]
+        ]
+    },
+    {
+        "id": "b9e4ec2fbbd4dd9f",
+        "type": "ui-template",
+        "z": "cd23b36186c54999",
+        "group": "0cbefe1f5639552a",
+        "page": "",
+        "ui": "",
+        "name": "Trạng thái kết nối ESP32",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n  <div class=\"device-status\"\n       :class=\"status === 'online' ? 'device-online' : 'device-offline'\">\n    <span class=\"status-dot\"></span>\n    <span>\n      ESP32 {{ status === 'online' ? 'ONLINE – Đã kết nối' : 'OFFLINE – Mất kết nối' }}\n    </span>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      status: \"offline\"\n    };\n  },\n  watch: {\n    msg: {\n      handler(newMsg) {\n        if (newMsg && newMsg.payload != null) {\n          this.status =\n            String(newMsg.payload).trim().toLowerCase();\n        }\n      },\n      immediate: true\n    }\n  }\n};\n</script>\n\n<style>\n.device-status {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  padding: 14px 18px;\n  border-radius: 12px;\n  font-size: 14px;\n  font-weight: 700;\n}\n\n.device-online {\n  background: #DCFCE7;\n  color: #166534;\n}\n\n.device-offline {\n  background: #FEE2E2;\n  color: #B91C1C;\n}\n\n.status-dot {\n  width: 10px;\n  height: 10px;\n  border-radius: 50%;\n  background: currentColor;\n}\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1490,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b79fa6ed92fbbb9b",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Ghi nhật ký hoạt động",
+        "func": "\nconst topic = msg.topic || \"\";\nconst data = msg.payload;\n\nlet message = \"\";\nlet type = \"info\";\n\nif (topic === \"group12/status\") {\n    const status = String(data).trim().toLowerCase();\n\n    message = status === \"online\"\n        ? \"ESP32 kết nối thành công\"\n        : \"ESP32 mất kết nối\";\n\n    type = status === \"online\" ? \"success\" : \"error\";\n}\n\nelse if (topic === \"group12/control/max/ack\") {\n    const ack = String(data).trim();\n\n    message = ack === \"MAX_OK\"\n        ? \"Cập nhật giới hạn thành công\"\n        : \"Lệnh SET MAX: \" + ack;\n\n    type = ack === \"MAX_OK\" ? \"success\" : \"error\";\n}\n\nelse if (topic === \"group12/control/reset/ack\") {\n    const ack = String(data).trim();\n\n    message = ack === \"RESET_OK\"\n        ? \"RESET bộ đếm thành công\"\n        : \"Lệnh RESET: \" + ack;\n\n    type = ack === \"RESET_OK\" ? \"success\" : \"error\";\n}\n\nelse if (topic === \"group12/middleware/state\") {\n    if (!data || typeof data !== \"object\") return null;\n\n    // Chỉ ghi khi số lượt vào/ra thay đổi\n    const previous = context.get(\"previousCount\");\n\n    if (previous) {\n        if (data.in > previous.in) {\n            message = \"Khách đi vào – Current = \" + data.current;\n            type = \"in\";\n        } else if (data.out > previous.out) {\n            message = \"Khách đi ra – Current = \" + data.current;\n            type = \"out\";\n        }\n    }\n\n    context.set(\"previousCount\", {\n        in: Number(data.in),\n        out: Number(data.out)\n    });\n}\n\nif (!message) return null;\n\nconst history = flow.get(\"retailHistory\") || [];\n\nhistory.unshift({\n    time: new Date().toLocaleTimeString(\"vi-VN\", {\n        timeZone: \"Asia/Ho_Chi_Minh\",\n        hour12: false\n    }),\n    message,\n    type\n});\n\nflow.set(\"retailHistory\", history.slice(0, 20));\n\nmsg.payload = history.slice(0, 20);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1420,
+        "y": 660,
+        "wires": [
+            [
+                "35685833eaa1c0b1"
+            ]
+        ]
+    },
+    {
+        "id": "35685833eaa1c0b1",
+        "type": "ui-template",
+        "z": "cd23b36186c54999",
+        "group": "f1e1f8ada2ba9a3a",
+        "page": "",
+        "ui": "",
+        "name": "Hiển thị nhật ký",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "\n<template>\n  <div class=\"history-list\">\n    <div v-if=\"!msg?.payload?.length\" class=\"history-empty\">\n      Chưa có sự kiện nào được ghi nhận.\n    </div>\n\n    <div\n      v-for=\"(item, index) in (Array.isArray(msg?.payload) ? msg.payload : [])\"\n      :key=\"index\"\n      class=\"history-item\"\n    >\n      <span class=\"history-time\">{{ item.time }}</span>\n      <span class=\"history-message\">{{ item.message }}</span>\n    </div>\n  </div>\n</template>\n\n<style>\n.history-list {\n  max-height: 320px;\n  overflow-y: auto;\n  padding: 6px 2px;\n}\n\n.history-item {\n  display: flex;\n  gap: 16px;\n  align-items: center;\n  padding: 13px 10px;\n  border-bottom: 1px solid #E2E8F0;\n  font-size: 13px;\n}\n\n.history-time {\n  color: #64748B;\n  font-weight: 600;\n  min-width: 65px;\n}\n\n.history-message {\n  color: #142D4E;\n  font-weight: 500;\n}\n\n.history-empty {\n  text-align: center;\n  color: #64748B;\n  padding: 20px;\n}\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1640,
+        "y": 660,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b4a164159792990c",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "HiveMQ_Nhom12",
+        "topic": "group12/middleware/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 450,
+        "y": 840,
+        "wires": [
+            [
+                "59ca318539199d13"
+            ]
+        ]
+    },
+    {
+        "id": "59ca318539199d13",
+        "type": "json",
+        "z": "cd23b36186c54999",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 470,
+        "y": 940,
+        "wires": [
+            [
+                "e6d63cab4854f739"
+            ]
+        ]
+    },
+    {
+        "id": "e6d63cab4854f739",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Kiem tra gioi han ",
+        "func": "let data = msg.payload;\n\nif (!data || typeof data !== \"object\" || Array.isArray(data)) {\n    node.status({fill: \"yellow\", shape: \"ring\", text: \"INVALID DATA\"});\n    node.error(\"Du lieu khong hop le\", msg);\n    return null;\n}\n\n// Firmware gui JSON number, khong ep kieu null, boolean hay chuoi.\nconst current = data.current;\nconst max = data.max;\n\nif (!Number.isSafeInteger(current) || current < 0 ||\n    !Number.isSafeInteger(max) || max < 1 || max > 99) {\n    node.status({fill: \"yellow\", shape: \"ring\", text: \"INVALID DATA\"});\n    node.error(\"CURRENT phai la so nguyen >= 0; MAX phai la so nguyen 1..99\", msg);\n    return null;\n}\n\nif (current > max) {\n    msg.payload = {\n        current: current,\n        max: max,\n        status: \"OVER CAPACITY\"\n    };\n\n    node.status({\n        fill: \"red\",\n        shape: \"dot\",\n        text: \"OVER CAPACITY\"\n    });\n} else {\n    msg.payload = {\n        current: current,\n        max: max,\n        status: \"NORMAL\"\n    };\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"NORMAL\"\n    });\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 1100,
+        "wires": [
+            [
+                "dd2f09e8b3065b62"
+            ]
+        ]
+    },
+    {
+        "id": "dd2f09e8b3065b62",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Ket qua canh bao",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 470,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "16ac26186e99ea8e",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "Test OVER CAPACITY",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"in\":4,\"out\":0,\"current\":4,\"max\":3}",
+        "payloadType": "json",
+        "x": 720,
+        "y": 1020,
+        "wires": [
+            [
+                "e6d63cab4854f739"
+            ]
+        ]
+    },
+    {
+        "id": "833d15cda1e04c5f",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "RESET Counter",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "RESET",
+        "payloadType": "str",
+        "x": 520,
+        "y": 1220,
+        "wires": [
+            [
+                "5dc45733cafab72e"
+            ]
+        ]
+    },
+    {
+        "id": "5dc45733cafab72e",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "",
+        "topic": "group12/control/reset",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "8cb15057d5431094",
+        "x": 700,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "8ef1869593d48994",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhan ACK RESET",
+        "topic": "group12/control/reset/ack",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 810,
+        "y": 860,
+        "wires": [
+            [
+                "7132951bd3d23801"
+            ]
+        ]
+    },
+    {
+        "id": "7132951bd3d23801",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Ket qua RESET",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "6b3ec11c51ef031b",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "Test RESET sai",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ABC",
+        "payloadType": "str",
+        "x": 740,
+        "y": 1180,
+        "wires": [
+            [
+                "5dc45733cafab72e"
+            ]
+        ]
+    },
+    {
+        "id": "35048df9ed7bb7ea",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "Nhan loi ESP32",
+        "topic": "group12/middleware/error",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "8cb15057d5431094",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1060,
+        "y": 1020,
+        "wires": [
+            [
+                "09610710bd0303ad"
+            ]
+        ]
+    },
+    {
+        "id": "09610710bd0303ad",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Log loi ESP32",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1080,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "0ca9d116546542a9",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "RUN ALL (13 inputs)",
+        "x": 170,
+        "y": 1600,
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "ALL",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "4f60fe83329c41b2"
+            ]
+        ]
+    },
+    {
+        "id": "63e43e17426e4ea7",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "TC24 NORMAL",
+        "x": 170,
+        "y": 1665,
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "TC24",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "4f60fe83329c41b2"
+            ]
+        ]
+    },
+    {
+        "id": "b33a6fececc8469b",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "TC25 OVER CAPACITY",
+        "x": 170,
+        "y": 1730,
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "TC25",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "4f60fe83329c41b2"
+            ]
+        ]
+    },
+    {
+        "id": "f68e7a15dfdd40f9",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "TC26 INVALID (11 inputs)",
+        "x": 170,
+        "y": 1795,
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "TC26",
+        "payload": "",
+        "payloadType": "date",
+        "wires": [
+            [
+                "4f60fe83329c41b2"
+            ]
+        ]
+    },
+    {
+        "id": "4f60fe83329c41b2",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Tao bo du lieu test",
+        "x": 440,
+        "y": 1680,
+        "func": "const cases = [\n ['TC24', {current:3,max:3}, 'NORMAL'],\n ['TC25', {current:4,max:3}, 'OVER CAPACITY'],\n ['TC26.1', {current:-1,max:3}, 'INVALID DATA'],\n ['TC26.2', {current:null,max:3}, 'INVALID DATA'],\n ['TC26.3', {current:2.5,max:3}, 'INVALID DATA'],\n ['TC26.4', {current:3,max:0}, 'INVALID DATA'],\n ['TC26.5', {current:3,max:100}, 'INVALID DATA'],\n ['TC26.6', {current:'ABC',max:3}, 'INVALID DATA'],\n ['TC26.7', {max:3}, 'INVALID DATA'],\n ['TC26.8', {current:'3',max:3}, 'INVALID DATA'],\n ['TC26.9', {current:3,max:2.5}, 'INVALID DATA'],\n ['TC26.10', {current:3,max:true}, 'INVALID DATA'],\n ['TC26.11', null, 'INVALID DATA']\n];\nconst selected = cases.filter(c => msg.topic === 'ALL' || c[0].split('.')[0] === msg.topic);\nconst runId = msg._msgid;\nflow.set('tc_'+runId,{total:selected.length,results:[]});\nreturn [selected.map(c => ({payload:c[1],test:{id:c[0],input:c[1],expected:c[2],runId:runId}}))];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "wires": [
+            [
+                "9063aff6909a4510"
+            ]
+        ]
+    },
+    {
+        "id": "9063aff6909a4510",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "Kiem tra gioi han (ban sao W5)",
+        "x": 720,
+        "y": 1680,
+        "func": "let data = msg.payload;\n\nif (!data || typeof data !== \"object\" || Array.isArray(data)) {\n    node.status({fill: \"yellow\", shape: \"ring\", text: \"INVALID DATA\"});\n    node.error(\"Du lieu khong hop le\", msg);\n    return null;\n}\n\n// Firmware gui JSON number, khong ep kieu null, boolean hay chuoi.\nconst current = data.current;\nconst max = data.max;\n\nif (!Number.isSafeInteger(current) || current < 0 ||\n    !Number.isSafeInteger(max) || max < 1 || max > 99) {\n    node.status({fill: \"yellow\", shape: \"ring\", text: \"INVALID DATA\"});\n    node.error(\"CURRENT phai la so nguyen >= 0; MAX phai la so nguyen 1..99\", msg);\n    return null;\n}\n\nif (current > max) {\n    msg.payload = {\n        current: current,\n        max: max,\n        status: \"OVER CAPACITY\"\n    };\n\n    node.status({\n        fill: \"red\",\n        shape: \"dot\",\n        text: \"OVER CAPACITY\"\n    });\n} else {\n    msg.payload = {\n        current: current,\n        max: max,\n        status: \"NORMAL\"\n    };\n\n    node.status({\n        fill: \"green\",\n        shape: \"dot\",\n        text: \"NORMAL\"\n    });\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "wires": [
+            [
+                "77abcf3777e14c8a"
+            ]
+        ]
+    },
+    {
+        "id": "604701d45e97424f",
+        "type": "catch",
+        "z": "cd23b36186c54999",
+        "name": "Bat loi INVALID DATA",
+        "x": 720,
+        "y": 1800,
+        "scope": [
+            "9063aff6909a4510"
+        ],
+        "uncaught": false,
+        "wires": [
+            [
+                "77abcf3777e14c8a"
+            ]
+        ]
+    },
+    {
+        "id": "77abcf3777e14c8a",
+        "type": "function",
+        "z": "cd23b36186c54999",
+        "name": "So sanh Expected / Actual",
+        "x": 1000,
+        "y": 1680,
+        "func": "if (!msg.test) return null;\nconst t = msg.test;\nconst actual = msg.error ? 'INVALID DATA' : (msg.payload && msg.payload.status);\nconst correctValues = t.expected === 'INVALID DATA' || (msg.payload && msg.payload.current === t.input.current && msg.payload.max === t.input.max);\nconst pass = actual === t.expected && correctValues;\nconst result = {test_case:t.id,input:t.input,expected:t.expected,actual:actual || 'NO STATUS',result:pass?'PASS':'FAIL'};\nif (msg.error) result.error = msg.error.message;\nconst key = 'tc_'+t.runId;\nconst run = flow.get(key);\nif (!run) return null;\nrun.results.push(result);\nlet summary = null;\nif (run.results.length === run.total) {\n const passed = run.results.filter(r=>r.result==='PASS').length;\n summary = {payload:{result:passed===run.total?'PASS':'FAIL',passed:passed,failed:run.total-passed,total:run.total,results:run.results}};\n flow.set(key,undefined);\n} else flow.set(key,run);\nreturn [{payload:result},summary];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "wires": [
+            [
+                "53b9135292dd41ec"
+            ],
+            [
+                "97062cac30c5462a"
+            ]
+        ]
+    },
+    {
+        "id": "53b9135292dd41ec",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "Ket qua tung input",
+        "x": 1270,
+        "y": 1627,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": []
+    },
+    {
+        "id": "97062cac30c5462a",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "TONG KET PASS / FAIL",
+        "x": 1270,
+        "y": 1727,
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "wires": []
+    },
+    {
+        "id": "c40fd76a9e554e0d",
+        "type": "comment",
+        "z": "cd23b36186c54999",
+        "name": "Khong ket noi MQTT / Dashboard - chi test Function W5",
+        "x": 370,
+        "y": 1540,
+        "info": "Nhap RUN ALL; xem Debug TONG KET. Day la ban sao y nguyen Function W5, khong phai test E2E.",
+        "wires": []
+    },
+    {
+        "id": "4883532ca5c6a11e",
+        "type": "comment",
+        "z": "cd23b36186c54999",
+        "name": "THÚY W6 - 1. GỬI SET MAX (5, 3, ABC)",
+        "x": 230,
+        "y": 1980,
+        "wires": [
+            []
+        ],
+        "info": ""
+    },
+    {
+        "id": "e0845f3e2239e558",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "SET MAX = 5 (NORMAL nếu CUR=4)",
+        "x": 150,
+        "y": 2070,
+        "wires": [
+            [
+                "be8f743cca5a2c44"
+            ]
+        ],
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "5",
+        "payloadType": "str"
+    },
+    {
+        "id": "9ba483219329ac25",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "SET MAX = 3 (ALERT nếu CUR=4)",
+        "x": 150,
+        "y": 2130,
+        "wires": [
+            [
+                "be8f743cca5a2c44"
+            ]
+        ],
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "3",
+        "payloadType": "str"
+    },
+    {
+        "id": "1a27a978dff66df0",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "SET MAX SAI = ABC",
+        "x": 150,
+        "y": 2190,
+        "wires": [
+            [
+                "be8f743cca5a2c44"
+            ]
+        ],
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ABC",
+        "payloadType": "str"
+    },
+    {
+        "id": "be8f743cca5a2c44",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "MQTT OUT - group12/control/max",
+        "x": 480,
+        "y": 2130,
+        "wires": [
+            []
+        ],
+        "topic": "group12/control/max",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ec06263e6ecebde1"
+    },
+    {
+        "id": "8a867324a8bba8fd",
+        "type": "comment",
+        "z": "cd23b36186c54999",
+        "name": "THÚY W6 - 2. RESET COUNTER",
+        "x": 225,
+        "y": 2280,
+        "wires": [
+            []
+        ],
+        "info": ""
+    },
+    {
+        "id": "50c272419412836c",
+        "type": "inject",
+        "z": "cd23b36186c54999",
+        "name": "RESET (đưa IN/OUT/CUR về 0)",
+        "x": 160,
+        "y": 2340,
+        "wires": [
+            [
+                "b174c8e8b01f001a"
+            ]
+        ],
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "RESET",
+        "payloadType": "str"
+    },
+    {
+        "id": "b174c8e8b01f001a",
+        "type": "mqtt out",
+        "z": "cd23b36186c54999",
+        "name": "MQTT OUT - group12/control/reset",
+        "x": 490,
+        "y": 2340,
+        "wires": [
+            []
+        ],
+        "topic": "group12/control/reset",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "ec06263e6ecebde1"
+    },
+    {
+        "id": "78bb0e0ac695f14f",
+        "type": "comment",
+        "z": "cd23b36186c54999",
+        "name": "THÚY W6 - 3. PHẢN HỒI & TRẠNG THÁI",
+        "x": 910,
+        "y": 1980,
+        "wires": [
+            []
+        ],
+        "info": ""
+    },
+    {
+        "id": "efbdf3fa3d89035e",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - state JSON",
+        "x": 820,
+        "y": 2070,
+        "wires": [
+            [
+                "062dfae92bc876f6"
+            ]
+        ],
+        "topic": "group12/middleware/state",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "062dfae92bc876f6",
+        "type": "json",
+        "z": "cd23b36186c54999",
+        "name": "Parse JSON state",
+        "x": 1090,
+        "y": 2070,
+        "wires": [
+            [
+                "7737510b7a9ba7bd"
+            ]
+        ],
+        "property": "payload",
+        "action": "obj",
+        "pretty": false
+    },
+    {
+        "id": "7737510b7a9ba7bd",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - IN / OUT / CURRENT / MAX / OUTPUT",
+        "x": 1340,
+        "y": 2070,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "222b7174761acc5a",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - SET MAX ACK",
+        "x": 850,
+        "y": 2150,
+        "wires": [
+            [
+                "d0d9ef5702192a48"
+            ]
+        ],
+        "topic": "group12/control/max/ack",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "d0d9ef5702192a48",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - MAX_OK / MAX_INVALID",
+        "x": 1290,
+        "y": 2150,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "40813569f2d716f2",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - RESET ACK",
+        "x": 850,
+        "y": 2230,
+        "wires": [
+            [
+                "88730da379124794"
+            ]
+        ],
+        "topic": "group12/control/reset/ack",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "88730da379124794",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - RESET_OK",
+        "x": 1290,
+        "y": 2230,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "568ca515933de95a",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - middleware error",
+        "x": 850,
+        "y": 2310,
+        "wires": [
+            [
+                "6c77fb6604efb38c"
+            ]
+        ],
+        "topic": "group12/middleware/error",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "6c77fb6604efb38c",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - Error payload",
+        "x": 1290,
+        "y": 2310,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "44e3683453864c15",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - Max đã áp dụng",
+        "x": 850,
+        "y": 2390,
+        "wires": [
+            [
+                "9eeead2a4076601b"
+            ]
+        ],
+        "topic": "group12/occupancy/max",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "9eeead2a4076601b",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - Max mới",
+        "x": 1290,
+        "y": 2390,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "81ebc3f2ee1e2ca8",
+        "type": "mqtt in",
+        "z": "cd23b36186c54999",
+        "name": "MQTT IN - trạng thái output",
+        "x": 850,
+        "y": 2470,
+        "wires": [
+            [
+                "7085cb652c47fd24"
+            ]
+        ],
+        "topic": "group12/output/status",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "ec06263e6ecebde1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0
+    },
+    {
+        "id": "7085cb652c47fd24",
+        "type": "debug",
+        "z": "cd23b36186c54999",
+        "name": "DEBUG - NORMAL / ALERT",
+        "x": 1290,
+        "y": 2470,
+        "wires": [
+            []
+        ],
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto"
+    },
+    {
+        "id": "03388403f00aba80",
+        "type": "comment",
+        "z": "cd23b36186c54999",
+        "name": "Cách test: start VS Code/Wokwi, Deploy, bấm Inject 5/3/ABC/RESET và xem Debug + Serial. Không retain lệnh.",
+        "x": 330,
+        "y": 2490,
+        "wires": [
+            []
+        ],
+        "info": ""
+    }
+]
